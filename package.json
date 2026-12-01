@@ -1,12 +1,12 @@
 {
-  "name": "shukran_admin_panel",
+  "name": "admin_panel",
   "version": "1.10.0",
   "private": true,
   "scripts": {
     "security-check": "node scripts/check-blocked-files.js",
-    "dev": "npm run security-check && next dev",
-    "build": "npm run security-check && next build",
-    "start": "npm run security-check && next start",
+    "dev": "node init && npm run security-check && next dev",
+    "build": "node init && npm run security-check && next build",
+    "start": "node init && npm run security-check && next start",
     "lint": "eslint"
   },
   "dependencies": {

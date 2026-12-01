@@ -38,7 +38,6 @@ yarn-error.log*
 
 # vercel & vs code
 .vercel
-.vscode
 
 # ENVs
 *.env
@@ -50,3 +49,4 @@ branch_structure.json
 
 #clean bad file
 
+config.bat
