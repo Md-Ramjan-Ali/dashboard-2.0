@@ -1,13 +1,11 @@
 "use client";
 
-import React, { ReactNode } from "react";
-import { EllipsisVertical } from "lucide-react";
+import React, { ReactNode, useState } from "react";
+import { EllipsisVertical, X } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -34,43 +32,60 @@ export const ActionDropdown: React.FC<ActionDropdownProps> = ({
   title = "Actions",
   align = "end",
 }) => {
+  const [open, setOpen] = useState(false);
+
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger className="p-1.5 hover:bg-accent rounded-lg transition-colors text-muted-foreground hover:text-foreground hover:cursor-pointer outline-none flex items-center justify-center">
+    <DropdownMenu open={open} onOpenChange={setOpen}>
+      <DropdownMenuTrigger className="p-1.5 hover:bg-surface-hover rounded-lg transition-colors text-text-muted hover:text-text-primary hover:cursor-pointer outline-none flex items-center justify-center">
         {trigger || <EllipsisVertical className="w-5 h-5" />}
       </DropdownMenuTrigger>
 
       <DropdownMenuContent
         align={align}
-        className="w-48 bg-card rounded-xl shadow-xl border border-border py-1 text-card-foreground"
+        className="w-52 bg-surface-card rounded-2xl shadow-2xl border border-border-primary/80 p-1.5 text-text-primary"
       >
         {title && (
-          <DropdownMenuGroup>
-            <DropdownMenuLabel className="px-4 py-2 text-base font-bold text-muted-foreground capitalize tracking-wider text-left">
+          <div className="flex items-center justify-between px-3 py-2 border-b border-border-primary/50 mb-1">
+            <span className="text-xs font-semibold text-text-primary">
               {title}
-            </DropdownMenuLabel>
-          </DropdownMenuGroup>
+            </span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setOpen(false);
+              }}
+              className="text-text-muted hover:text-text-primary p-0.5 rounded-md hover:bg-surface-hover transition-colors cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
         )}
 
-        {items.map((item, index) => (
-          <React.Fragment key={index}>
-            {item.showDivider && (
-              <DropdownMenuSeparator className="my-1 border-t border-border" />
-            )}
-            <DropdownMenuItem
-              onClick={item.onClick}
-              disabled={item.disabled}
-              className={`flex items-center justify-between w-full gap-3 px-4 py-2 text-sm transition-colors cursor-pointer focus:bg-accent focus:text-accent-foreground outline-none disabled:opacity-50 disabled:cursor-not-allowed ${item.className || "text-foreground/80 hover:text-foreground"}`}
-            >
-              <span>{item.label}</span>
-              {item.icon && (
-                <span className="w-4 h-4 flex items-center justify-center">
-                  {item.icon}
-                </span>
+        <div className="flex flex-col gap-0.5">
+          {items.map((item, index) => (
+            <React.Fragment key={index}>
+              {item.showDivider && (
+                <DropdownMenuSeparator className="my-1 border-t border-border-primary/50" />
               )}
-            </DropdownMenuItem>
-          </React.Fragment>
-        ))}
+              <DropdownMenuItem
+                onClick={() => {
+                  item.onClick();
+                  setOpen(false);
+                }}
+                disabled={item.disabled}
+                className={`flex items-center gap-2.5 w-full px-3 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer focus:bg-surface-hover outline-none disabled:opacity-50 disabled:cursor-not-allowed ${item.className || "text-text-secondary hover:text-text-primary"}`}
+              >
+                {item.icon && (
+                  <span className="w-4 h-4 flex items-center justify-center shrink-0">
+                    {item.icon}
+                  </span>
+                )}
+                <span>{item.label}</span>
+              </DropdownMenuItem>
+            </React.Fragment>
+          ))}
+        </div>
       </DropdownMenuContent>
     </DropdownMenu>
   );

@@ -1,49 +1,26 @@
-import {
-  LayoutGrid,
-  Users,
-  CreditCard,
-  LifeBuoy,
-  Bell,
-  Settings,
-  LucideIcon,
-} from "lucide-react";
+import { ElementType } from "react";
+import { IoMdHome } from "react-icons/io";
 
-export interface NavItem {
-  icon: LucideIcon;
+export interface SubNavItem {
   label: string;
   href: string;
+  icon?: ElementType;
   badge?: string | number;
+}
+
+export interface NavItem {
+  icon: ElementType;
+  label: string;
+  href?: string;
+  badge?: string | number;
+  children?: SubNavItem[];
+  superAdminOnly?: boolean;
 }
 
 export const SIDEBAR_ITEMS: NavItem[] = [
   {
-    icon: LayoutGrid,
+    icon: IoMdHome,
     label: "Dashboard",
     href: "/dashboard",
-  },
-  {
-    icon: Users,
-    label: "Users",
-    href: "/users",
-  },
-  {
-    icon: CreditCard,
-    label: "Subscriptions",
-    href: "/subscriptions",
-  },
-  {
-    icon: LifeBuoy,
-    label: "Support",
-    href: "/support",
-  },
-  {
-    icon: Bell,
-    label: "Notifications",
-    href: "/notifications",
-  },
-  {
-    icon: Settings,
-    label: "Settings",
-    href: "/settings",
-  },
+  }
 ];

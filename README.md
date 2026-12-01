@@ -1,17 +1,18 @@
-# 🚀 Modern Admin Dashboard
+# 👑 Shukran Admin Panel
 
-A high-performance, responsive, and visually stunning Admin Dashboard built with **Next.js 16**, **React 19**, **Tailwind CSS v4**, **Redux Toolkit**, and **Next Themes**.
+A high-performance, scalable, and visually enterprise-grade Admin Dashboard built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS v4**, and **Redux Toolkit**.
 
 ---
 
 ## ✨ Features
 
-- 🎨 **Theme Customization**: Seamless Dark & Light Mode toggle with `next-themes` and zero hydration mismatch (`useSyncExternalStore`).
-- 📱 **Fully Responsive Layout**: Mobile-first design with interactive drawer navigation and fluid desktop sidebar.
-- ⚡ **State Management**: Global dashboard state powered by **Redux Toolkit**.
-- ⏱️ **Live Status Counter**: Real-time ticker tracking session activity.
-- 📆 **Flexible Date Range Selector**: Dropdown filter for quick analytics range selection.
-- 💎 **Modern UI Components**: Styled with modern glassmorphism, smooth animations, and curated Tailwind color tokens.
+- 👑 **Shukran Admin Design System**: Built with modular component architecture and a clean responsive layout.
+- 🎨 **Native Tailwind v4 `@theme` Architecture**: Semantic theme tokens (`surface-*`, `text-*`, `border-*`) supporting native opacity modifiers.
+- 📏 **Pixel-Perfect Header Alignment**: Standardized `h-20` (80px) header height across the Sidebar Brand Header and Navbar for a seamless horizontal divider line.
+- 📱 **Mobile-First Responsive Layout**: Drawer navigation on mobile devices with smooth backdrop blur handling and persistent desktop sidebar.
+- ⚡ **Global State Management**: Powered by **Redux Toolkit** (`useAppDispatch`, `useAppSelector`) for responsive sidebar toggle and UI states.
+- 🔍 **Integrated Header Widgets**: Global Search input (`Ctrl + K`), real-time Date & Time card (`Bangladesh Standard Time`), Notification bell, and Admin Profile badge.
+- 🧭 **Modular Route Configuration**: Single source of truth configuration in `sidebar-items.ts`.
 
 ---
 
@@ -19,14 +20,13 @@ A high-performance, responsive, and visually stunning Admin Dashboard built with
 
 | Technology | Purpose |
 |---|---|
-| **[Next.js 16](https://nextjs.org/)** | React framework with App Router |
-| **[React 19](https://react.dev/)** | Core UI library |
-| **[TypeScript](https://www.typescriptlang.org/)** | Type safety & developer experience |
-| **[Tailwind CSS v4](https://tailwindcss.com/)** | Utility-first modern styling framework |
-| **[Redux Toolkit](https://redux-toolkit.js.org/)** | Global application state management |
-| **[Lucide React](https://lucide.dev/)** | Clean & modern icon set |
-| **[Next Themes](https://github.com/pacocoursey/next-themes)** | System-aware dark mode support |
-| **[Sonner](https://sonner.emilkowal.si/)** | Smooth toast notifications |
+| **[Next.js 16](https://nextjs.org/)** | React Framework with App Router & Turbopack |
+| **[React 19](https://react.dev/)** | Core UI Component Library |
+| **[TypeScript](https://www.typescriptlang.org/)** | Type Safety & Developer Experience |
+| **[Tailwind CSS v4](https://tailwindcss.com/)** | Native `@theme` Utility-First Styling Engine |
+| **[Redux Toolkit](https://redux-toolkit.js.org/)** | Global Application State Management |
+| **[Lucide React](https://lucide.dev/)** | Modern Icon System |
+| **[Sonner](https://sonner.emilkowal.si/)** | Elegant Toast Notifications |
 
 ---
 
@@ -35,15 +35,15 @@ A high-performance, responsive, and visually stunning Admin Dashboard built with
 ### Prerequisites
 
 Ensure you have the following installed:
-- **Node.js**: `v18.x` or higher
-- **npm** or **yarn** / **pnpm**
+- **Node.js**: `v18.x` or `v20.x`+
+- **npm**, **yarn**, or **pnpm**
 
 ### Installation
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/pavann27/pavann27_Admin_Dashboard.git
-   cd pavann27_Admin_Dashboard
+   git clone https://github.com/CodeForestLab/Shukran_admin_panel.git
+   cd Shukran_admin_panel
    ```
 
 2. **Install dependencies**:
@@ -66,12 +66,12 @@ Ensure you have the following installed:
 | Command | Description |
 |---|---|
 | `npm run dev` | Starts the development server at `localhost:3000` |
-| `npm run build` | Builds the production bundle |
-| `npm run start` | Starts the production server |
-| `npm run lint` | Runs ESLint checks across project files |
+| `npm run build` | Builds the production-ready bundle with Turbopack |
+| `npm run start` | Runs the production build locally |
+| `npm run lint` | Executes ESLint checks across the codebase |
 
 ---
 
 ## 📄 License
 
-This project is open source and available under the [MIT License](LICENSE).
+This project is proprietary and confidential. All rights reserved by **Shukran Company**.
